@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Monorepo Modular System Dashboard</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #f0f2f5;
+      margin: 0;
+      padding: 40px;
+    }
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      background: white;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    }
+    h1 {
+      color: #1a1a1a;
+      border-bottom: 2px solid #eaeaea;
+      padding-bottom: 15px;
+      margin-top: 0;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      margin-top: 20px;
+    }
+    @media (max-width: 600px) {
+      .grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h1>System Workspace Dashboard</h1>
+    <p>This page demonstrates component-based system integration inside a unified monorepo development structure.</p>
+    
+    <div class="grid">
+      <div id="feature-x-target"></div>
+      
+      <div id="feature-y-target"></div>
+    </div>
+  </div>
+<script type="module">
+    import { renderFeatureX } from './packages/feature-x/src/index.js';
+    import { renderFeatureY } from './packages/feature-y/src/index.js';
+
+    // Inject our modular application components into the webpage DOM elements
+    document.getElementById('feature-x-target').innerHTML = renderFeatureX();
+    document.getElementById('feature-y-target').innerHTML = renderFeatureY();
+  </script>
+
+</body>
+</html>
